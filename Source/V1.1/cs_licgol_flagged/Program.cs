@@ -8,6 +8,11 @@ using OpenTK.Mathematics;
 using System.Collections.Generic;
 using System.Diagnostics;   //measuring and logging performance data
 
+//image capture
+using SkiaSharp;
+using System.IO;
+using System.Runtime.InteropServices;
+
 class Program : GameWindow
 {
     /* SETUP + simple draw function - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
@@ -103,6 +108,95 @@ class Program : GameWindow
         GL.DeleteVertexArray(vao);
     }
 
+    //screencapture func
+    public void SaveGeneration(
+        bool[] cells,
+        int generation,
+        int width,
+        int height,
+        int scale = 3)
+    {
+        int imageWidth = width * scale;
+        int imageHeight = height * scale;
+
+        var info = new SKImageInfo(
+            imageWidth,
+            imageHeight,
+            SKColorType.Rgba8888,
+            SKAlphaType.Opaque
+        );
+
+        using var bitmap = new SKBitmap(info);
+
+        int rowBytes = bitmap.RowBytes;
+
+        // Allocate pixel buffer
+        byte[] pixels = new byte[rowBytes * imageHeight];
+
+        // Temporary buffer for one expanded row
+        byte[] row = new byte[rowBytes];
+
+        // Generate image data
+        for (int y = 0; y < height; y++)
+        {
+            Array.Clear(row);
+
+            for (int x = 0; x < width; x++)
+            {
+                bool alive = cells[y * width + x];
+
+                byte color = alive ? (byte)255 : (byte)0;
+
+                int pixelOffset = x * scale * 4;
+
+                // Write scaled cell pixels
+                for (int sx = 0; sx < scale; sx++)
+                {
+                    int offset = pixelOffset + sx * 4;
+
+                    row[offset]     = color;
+                    row[offset + 1] = color;
+                    row[offset + 2] = color;
+                    row[offset + 3] = 255;
+                }
+            }
+
+            // Duplicate the completed row vertically
+            for (int sy = 0; sy < scale; sy++)
+            {
+                int destinationOffset = (y * scale + sy) * rowBytes;
+
+                System.Buffer.BlockCopy(
+                    row, 0,
+                    pixels, destinationOffset,
+                    rowBytes
+                );
+            }
+        }
+
+        // Copy entire pixel buffer into SkiaSharp
+        Marshal.Copy(
+            pixels,
+            0,
+            bitmap.GetPixels(),
+            pixels.Length
+        );
+
+        // Encode PNG
+        Directory.CreateDirectory("recordings");
+
+        string filename = Path.Combine(
+            "recordings",
+            $"generation_{generation:D6}.png"
+        );
+
+        using var image = SKImage.FromBitmap(bitmap);
+        using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+        using var stream = File.Create(filename);
+
+        data.SaveTo(stream);
+    }
+
     int CreateShaderProgram(string vertexPath, string fragmentPath) 
     {
         int vertexShader = CreateShader(
@@ -157,8 +251,13 @@ class Program : GameWindow
     long[] times = new long[10000];
     Stopwatch stopwatch = new Stopwatch();
 
+    int worldWidth = -1;
+
     public Program(): base(GameWindowSettings.Default, new NativeWindowSettings{ClientSize = new Vector2i(GetWorldSize(), GetWorldSize()), Title = "Fast Conways Game of Life"}) 
-    {grid = new Grid(GetWorldSize(), GetWorldSize(), 1);}
+    {
+        worldWidth = GetWorldSize();
+        grid = new Grid(worldWidth, worldWidth, 1);
+    }
 
     static int GetWorldSize()
     {
@@ -183,6 +282,8 @@ class Program : GameWindow
         stopwatch.Stop();
         times[generationCount] = stopwatch.ElapsedTicks;
         generationCount +=1;
+
+        SaveGeneration(grid.grid, generationCount, worldWidth, worldWidth, 1);
     }
 
     protected override void OnRenderFrame(FrameEventArgs args) 

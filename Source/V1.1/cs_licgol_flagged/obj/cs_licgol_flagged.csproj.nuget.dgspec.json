@@ -53,6 +53,10 @@
             "OpenTK": {
               "target": "Package",
               "version": "[4.9.4, )"
+            },
+            "SkiaSharp": {
+              "target": "Package",
+              "version": "[4.159.0, )"
             }
           },
           "imports": [

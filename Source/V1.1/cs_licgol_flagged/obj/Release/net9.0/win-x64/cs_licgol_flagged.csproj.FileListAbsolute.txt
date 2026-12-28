@@ -426,3 +426,6 @@ C:\Users\Admin\Desktop\Projects\FastCGOL_prjct\FastCGOL\Source\V1.1\cs_licgol_fl
 C:\Users\Admin\Desktop\Projects\FastCGOL_prjct\FastCGOL\Source\V1.1\cs_licgol_flagged\obj\Release\net9.0\win-x64\cs_licgol_flagged.pdb
 C:\Users\Admin\Desktop\Projects\FastCGOL_prjct\FastCGOL\Source\V1.1\cs_licgol_flagged\obj\Release\net9.0\win-x64\cs_licgol_flagged.genruntimeconfig.cache
 C:\Users\Admin\Desktop\Projects\FastCGOL_prjct\FastCGOL\Source\V1.1\cs_licgol_flagged\obj\Release\net9.0\win-x64\ref\cs_licgol_flagged.dll
+C:\Users\Admin\Desktop\Projects\FastCGOL_prjct\FastCGOL\Source\V1.1\cs_licgol_flagged\bin\Release\net9.0\win-x64\SkiaSharp.dll
+C:\Users\Admin\Desktop\Projects\FastCGOL_prjct\FastCGOL\Source\V1.1\cs_licgol_flagged\bin\Release\net9.0\win-x64\libSkiaSharp.dll
+C:\Users\Admin\Desktop\Projects\FastCGOL_prjct\FastCGOL\Source\V1.1\cs_licgol_flagged\bin\Release\net9.0\win-x64\libSkiaSharp.pdb
