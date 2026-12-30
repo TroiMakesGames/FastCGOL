@@ -28,14 +28,14 @@ if FFMPEG_PATH is None:
     FFMPEG_PATH = r"C:\Users\Admin\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffmpeg.exe "
 
 FPS = 60
-MAX_DURATION = 120  # seconds
+MAX_DURATION = 600  # seconds
 TOTAL_GENERATIONS = 10000
 
 VIDEO_WIDTH = 1920
-VIDEO_HEIGHT = 1280
+VIDEO_HEIGHT = 1920
 
-GRID_COLUMNS = 3
-GRID_ROWS = 2
+GRID_COLUMNS = 4
+GRID_ROWS = 4
 
 TILE_WIDTH = VIDEO_WIDTH // GRID_COLUMNS
 TILE_HEIGHT = VIDEO_HEIGHT // GRID_ROWS
@@ -72,19 +72,75 @@ START_DELAY = 1.5   # seconds
 SELECTED = [
 
     {
-        "language": "pp",
+        "language": "cs",
         "logic": "cgol",
-        "software": "None",
+        "software": "shader",
         "size": 400,
-        "label": "Python - cgol"
+        "label": "C# OpenTK - cgol shader",
+        "label_color": (142, 0, 152),
     },
 
     {
-        "language": "pp",
+        "language": "cs",
+        "logic": "licgol",
+        "software": "flagged",
+        "size": 400,
+        "label": "C# OpenTK - licgol flagged",
+        "label_color": (142, 0, 152),
+    },
+
+    {
+        "language": "cs",
         "logic": "licgol",
         "software": "None",
         "size": 400,
-        "label": "Python - licgol"
+        "label": "C# OpenTK - licgol",
+        "label_color": (142, 0, 152),
+    },
+
+    {
+        "language": "cs",
+        "logic": "cgol",
+        "software": "None",
+        "size": 400,
+        "label": "C# OpenTK - cgol",
+        "label_color": (142, 0, 152),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "flagged",
+        "size": 400,
+        "label": "C++ Raylib - licgol flagged",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "multithreaded",
+        "size": 400,
+        "label": "C++ Raylib - licgol multi.",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "atomic",
+        "size": 400,
+        "label": "C++ Raylib - licgol atomic",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "js",
+        "logic": "licgol",
+        "software": "None",
+        "size": 400,
+        "label": "JavaScript Chrome - licgol",
+        "label_color": (40, 140, 0),
     },
 
     {
@@ -92,7 +148,44 @@ SELECTED = [
         "logic": "licgol",
         "software": "flagged",
         "size": 400,
-        "label": "JavaScript - licgol flagged"
+        "label": "JavaScript Chrome - licgol flagged",
+        "label_color": (40, 140, 0),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "None",
+        "size": 400,
+        "label": "C++ Raylib - licgol",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "js",
+        "logic": "cgol",
+        "software": "None",
+        "size": 400,
+        "label": "JavaScript Chrome - cgol",
+        "label_color": (40, 140, 0),
+    },
+
+    {
+        "language": "pp",
+        "logic": "licgol",
+        "software": "None",
+        "size": 400,
+        "label": "Python Pygame - licgol",
+        "label_color": (200, 40, 0),
+    },
+
+    {
+        "language": "pp",
+        "logic": "licgol",
+        "software": "flagged",
+        "size": 400,
+        "label": "Python Pygame - licgol flagged",
+        "label_color": (200, 40, 0),
     },
 
     {
@@ -100,25 +193,27 @@ SELECTED = [
         "logic": "cgol",
         "software": "None",
         "size": 400,
-        "label": "C++ - cgol"
+        "label": "C++ Raylib - cgol",
+        "label_color": (0, 0, 170),
     },
 
     {
-        "language": "cr",
-        "logic": "licgol",
-        "software": "flagged",
+        "language": "pp",
+        "logic": "icgol",
+        "software": "None",
         "size": 400,
-        "label": "C++ - licgol flagged"
+        "label": "Python Pygame - icgol",
+        "label_color": (200, 40, 0),
     },
 
     {
-        "language": "cs",
+        "language": "pp",
         "logic": "cgol",
-        "software": "shader",
+        "software": "None",
         "size": 400,
-        "label": "C# - cgol shader"
-    },
-
+        "label": "Python Pygame - cgol",
+        "label_color": (200, 40, 0),
+    }
 ]
 
 
@@ -198,6 +293,7 @@ def select_implementations(data):
 
         item = matches[0].copy()
         item["label"] = config["label"]
+        item["label_color"] = config["label_color"]
 
         # Calculate cumulative completion times.
         cumulative = []
@@ -397,14 +493,11 @@ def compose_frame(selected, video_time, frame_number):
                 f"Generation {generation:,}"
             )
 
+            label_color = item['label_color']
+
             draw.rectangle(
-                (
-                    x,
-                    y,
-                    x + TILE_WIDTH,
-                    y + LABEL_HEIGHT
-                ),
-                fill=(20, 20, 20)
+                (x, y, x + TILE_WIDTH, y + LABEL_HEIGHT),
+                fill=label_color
             )
 
             draw.text(
