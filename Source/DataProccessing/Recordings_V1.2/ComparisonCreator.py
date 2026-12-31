@@ -28,14 +28,14 @@ if FFMPEG_PATH is None:
     FFMPEG_PATH = r"C:\Users\Admin\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffmpeg.exe "
 
 FPS = 60
-MAX_DURATION = 160 + 3.5  # seconds
+MAX_DURATION = 600 - 1.5  # seconds
 TOTAL_GENERATIONS = 10000
 
-VIDEO_WIDTH = 480 * 2
-VIDEO_HEIGHT = 480
+VIDEO_WIDTH = 480 * 4
+VIDEO_HEIGHT = 480 * 4
 
-GRID_COLUMNS = 2
-GRID_ROWS = 1
+GRID_COLUMNS = 4
+GRID_ROWS = 4
 
 TILE_WIDTH = VIDEO_WIDTH // GRID_COLUMNS
 TILE_HEIGHT = VIDEO_HEIGHT // GRID_ROWS
@@ -70,6 +70,153 @@ START_DELAY = 1.5   # seconds
 # "size" corresponds to column 4.
 
 
+SELECTED = [
+
+    {
+        "language": "cs",
+        "logic": "cgol",
+        "software": "shader",
+        "size": 1600,
+        "label": "C# OpenTK - cgol shader",
+        "label_color": (142, 0, 152),
+    },
+
+    {
+        "language": "cs",
+        "logic": "licgol",
+        "software": "flagged",
+        "size": 1600,
+        "label": "C# OpenTK - licgol flagged",
+        "label_color": (142, 0, 152),
+    },
+
+    {
+        "language": "cs",
+        "logic": "licgol",
+        "software": "None",
+        "size": 1600,
+        "label": "C# OpenTK - licgol",
+        "label_color": (142, 0, 152),
+    },
+
+    {
+        "language": "cs",
+        "logic": "cgol",
+        "software": "None",
+        "size": 1600,
+        "label": "C# OpenTK - cgol",
+        "label_color": (142, 0, 152),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "flagged",
+        "size": 1600,
+        "label": "C++ Raylib - licgol flagged",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "multithreaded",
+        "size": 1600,
+        "label": "C++ Raylib - licgol multi.",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "None",
+        "size": 1600,
+        "label": "C++ Raylib - licgol",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "cr",
+        "logic": "licgol",
+        "software": "atomic",
+        "size": 1600,
+        "label": "C++ Raylib - licgol atomic",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "js",
+        "logic": "licgol",
+        "software": "flagged",
+        "size": 1600,
+        "label": "JavaScript Chrome - licgol flagged",
+        "label_color": (40, 140, 0),
+    },
+
+    {
+        "language": "js",
+        "logic": "licgol",
+        "software": "None",
+        "size": 1600,
+        "label": "JavaScript Chrome - licgol",
+        "label_color": (40, 140, 0),
+    },
+
+    {
+        "language": "js",
+        "logic": "cgol",
+        "software": "None",
+        "size": 1600,
+        "label": "JavaScript Chrome - cgol",
+        "label_color": (40, 140, 0),
+    },
+
+    {
+        "language": "pp",
+        "logic": "licgol",
+        "software": "None",
+        "size": 1600,
+        "label": "Python Pygame - licgol",
+        "label_color": (200, 40, 0),
+    },
+
+    {
+        "language": "pp",
+        "logic": "licgol",
+        "software": "flagged",
+        "size": 1600,
+        "label": "Python Pygame - licgol flagged",
+        "label_color": (200, 40, 0),
+    },
+
+    {
+        "language": "cr",
+        "logic": "cgol",
+        "software": "None",
+        "size": 1600,
+        "label": "C++ Raylib - cgol",
+        "label_color": (0, 0, 170),
+    },
+
+    {
+        "language": "pp",
+        "logic": "icgol",
+        "software": "None",
+        "size": 1600,
+        "label": "Python Pygame - icgol",
+        "label_color": (200, 40, 0),
+    },
+
+    {
+        "language": "pp",
+        "logic": "cgol",
+        "software": "None",
+        "size": 1600,
+        "label": "Python Pygame - cgol",
+        "label_color": (200, 40, 0),
+    }
+]
+
 """SELECTED = [
 
     {
@@ -107,52 +254,9 @@ START_DELAY = 1.5   # seconds
         "label": "C# OpenTK - cgol",
         "label_color": (142, 0, 152),
     },
+]"""
 
-    {
-        "language": "cr",
-        "logic": "licgol",
-        "software": "flagged",
-        "size": 400,
-        "label": "C++ Raylib - licgol flagged",
-        "label_color": (0, 0, 170),
-    },
-
-    {
-        "language": "cr",
-        "logic": "licgol",
-        "software": "multithreaded",
-        "size": 400,
-        "label": "C++ Raylib - licgol multi.",
-        "label_color": (0, 0, 170),
-    },
-
-    {
-        "language": "cr",
-        "logic": "licgol",
-        "software": "None",
-        "size": 400,
-        "label": "C++ Raylib - licgol",
-        "label_color": (0, 0, 170),
-    },
-
-    {
-        "language": "cr",
-        "logic": "licgol",
-        "software": "atomic",
-        "size": 400,
-        "label": "C++ Raylib - licgol atomic",
-        "label_color": (0, 0, 170),
-    },
-
-    {
-        "language": "js",
-        "logic": "licgol",
-        "software": "flagged",
-        "size": 400,
-        "label": "JavaScript Chrome - licgol flagged",
-        "label_color": (40, 140, 0),
-    },
-
+"""SELECTED = [
     {
         "language": "js",
         "logic": "licgol",
@@ -169,8 +273,10 @@ START_DELAY = 1.5   # seconds
         "size": 400,
         "label": "JavaScript Chrome - cgol",
         "label_color": (40, 140, 0),
-    },
+    }
+]"""
 
+"""SELECTED = [
     {
         "language": "pp",
         "logic": "licgol",
@@ -187,15 +293,6 @@ START_DELAY = 1.5   # seconds
         "size": 400,
         "label": "Python Pygame - licgol flagged",
         "label_color": (200, 40, 0),
-    },
-
-    {
-        "language": "cr",
-        "logic": "cgol",
-        "software": "None",
-        "size": 400,
-        "label": "C++ Raylib - cgol",
-        "label_color": (0, 0, 170),
     },
 
     {
@@ -216,65 +313,6 @@ START_DELAY = 1.5   # seconds
         "label_color": (200, 40, 0),
     }
 ]"""
-
-"""SELECTED = [
-
-    {
-        "language": "cs",
-        "logic": "cgol",
-        "software": "shader",
-        "size": 400,
-        "label": "C# OpenTK - cgol shader",
-        "label_color": (142, 0, 152),
-    },
-
-    {
-        "language": "cs",
-        "logic": "licgol",
-        "software": "flagged",
-        "size": 400,
-        "label": "C# OpenTK - licgol flagged",
-        "label_color": (142, 0, 152),
-    },
-
-    {
-        "language": "cs",
-        "logic": "licgol",
-        "software": "None",
-        "size": 400,
-        "label": "C# OpenTK - licgol",
-        "label_color": (142, 0, 152),
-    },
-
-    {
-        "language": "cs",
-        "logic": "cgol",
-        "software": "None",
-        "size": 400,
-        "label": "C# OpenTK - cgol",
-        "label_color": (142, 0, 152),
-    },
-]"""
-
-SELECTED = [
-    {
-        "language": "js",
-        "logic": "licgol",
-        "software": "None",
-        "size": 400,
-        "label": "JavaScript Chrome - licgol",
-        "label_color": (40, 140, 0),
-    },
-
-    {
-        "language": "js",
-        "logic": "cgol",
-        "software": "None",
-        "size": 400,
-        "label": "JavaScript Chrome - cgol",
-        "label_color": (40, 140, 0),
-    }
-]
 
 # ============================================================
 # CSV LOADING
